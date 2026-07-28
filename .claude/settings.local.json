@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(open *)",
+      "Bash(mkdir -p /tmp/pribakes-fonts)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v22/co3YmX5slCNuHLi8bLeY9MK7whWMhyjornFLsS6V7w.woff2\" -o /tmp/pribakes-fonts/CG-300.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v22/co3YmX5slCNuHLi8bLeY9MK7whWMhyjQrnFLsS6V7w.woff2\" -o /tmp/pribakes-fonts/CG-400.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v22/co3YmX5slCNuHLi8bLeY9MK7whWMhyjYrnFLsS6V7w.woff2\" -o /tmp/pribakes-fonts/CG-600.woff2)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v22/co3WmX5slCNuHLi8bLeY9MK7whWMhyjornFLsqgH_w.woff2\" -o /tmp/pribakes-fonts/CG-300i.woff2)",
+      "Read(//private/tmp/pribakes-fonts/**)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd5rDDOjw.ttf\" -o CG-300.ttf)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3smX5slCNuHLi8bLeY9MK7whWMhyjYrGFEsdtdc62E6zd58jDOjw.ttf\" -o CG-400.ttf)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_qE6GnM.ttf\" -o CG-300i.ttf)",
+      "Bash(curl -sL \"https://fonts.gstatic.com/s/cormorantgaramond/v21/co3umX5slCNuHLi8bLeY9MK7whWMhyjypVO7abI26QOD_v86GnM.ttf\" -o CG-400i.ttf)",
+      "Bash('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --headless=new --no-sandbox --print-to-pdf=/Users/rajesh.singh/claude/ideas/pribakes/bakesbypri-menu.pdf --print-to-pdf-no-header --no-pdf-header-footer file:///tmp/pribakes-fonts/flyer-print.html)",
+      "Bash(python3 *)",
+      "Bash(mdls -name kMDItemNumberOfPages \"/Users/rajesh.singh/claude/ideas/pribakes/bakesbypri-menu.pdf\")",
+      "Bash(grep -c \"^/Page$\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
