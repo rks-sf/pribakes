@@ -35,7 +35,8 @@ document.documentElement.classList.add('js');
   let timer = null;
   let hovering = false;
   // Visitors who ask their device for less motion start on a still photo
-  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = lessMotion.matches;
 
   function load(index) {
     const img = slides[(index + slides.length) % slides.length].querySelector('img');
@@ -46,11 +47,30 @@ document.documentElement.classList.add('js');
     delete img.dataset.srcset;
   }
 
+  // Fetch the photos in view, and the next one to come into view
+  function loadNearby() {
+    for (let step = -2; step <= 3; step++) load(current + step);
+  }
+
+  // Stand each photo in the 3D row by its shortest distance from the front one
+  function place() {
+    load(current);
+    slides.forEach((slide, i) => {
+      let offset = (i - current + slides.length) % slides.length;
+      if (offset > slides.length / 2) offset -= slides.length;
+      const distance = Math.abs(offset);
+      slide.style.setProperty('--offset', offset);
+      slide.style.setProperty('--distance', distance);
+      slide.classList.toggle('is-active', offset === 0);
+      slide.classList.toggle('is-near', distance === 1 || distance === 2);
+      slide.setAttribute('aria-hidden', String(offset !== 0));
+    });
+  }
+
   function show(index) {
     current = (index + slides.length) % slides.length;
-    load(current);
-    load(current + 1);
-    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+    place();
+    if (document.readyState === 'complete') loadNearby();
     dots.forEach((dot, i) => {
       if (i === current) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
@@ -80,6 +100,25 @@ document.documentElement.classList.add('js');
 
   carousel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
   carousel.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  // Photos at the side come to the front when clicked
+  slides.forEach((slide, i) => slide.addEventListener('click', () => { if (i !== current) show(i); }));
+
+  // The row leans toward the mouse and light moves across the front photo
+  carousel.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || lessMotion.matches) return;
+    const box = carousel.getBoundingClientRect();
+    const x = (e.clientX - box.left) / box.width;
+    const y = (e.clientY - box.top) / box.height;
+    list.style.setProperty('--tilt-y', `${(x - 0.5) * 22}deg`);
+    list.style.setProperty('--tilt-x', `${(0.5 - y) * 14}deg`);
+    list.style.setProperty('--shine-x', `${x * 100}%`);
+    list.style.setProperty('--shine-y', `${y * 100}%`);
+    list.style.setProperty('--shine', 1);
+  });
+  carousel.addEventListener('pointerleave', () => {
+    ['--tilt-x', '--tilt-y', '--shine'].forEach(name => list.style.removeProperty(name));
+  });
+
   carousel.addEventListener('focusin', schedule);
   carousel.addEventListener('focusout', () => setTimeout(schedule));
   document.addEventListener('visibilitychange', schedule);
@@ -91,9 +130,10 @@ document.documentElement.classList.add('js');
     if (Math.abs(distance) > 40) show(current + (distance > 0 ? 1 : -1));
   });
 
+  place();
   setPaused(paused);
-  // Fetch the second photo once the page itself has finished loading
-  window.addEventListener('load', () => load(1));
+  // Fetch the other photos once the page itself has finished loading
+  window.addEventListener('load', loadNearby);
 })();
 
 // Order form

@@ -37,7 +37,7 @@ Use real `<img>` tags with a descriptive file name and alt text, not CSS backgro
 
 ## Hero carousel (index.html)
 
-To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
+To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. Photos stand in a 3D row built with CSS transforms: `script.js` sets `--offset` and `--distance` on each slide, and `style.css` turns them into position, angle and shade. The row leans toward the mouse, and clicking a side photo brings it forward. Photos show at 4:5, so set `object-position` if a cake is cropped. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
 
 ## Order form
 
