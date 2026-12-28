@@ -1,101 +1,129 @@
-// Mobile nav toggle
-const hamburger = document.getElementById('hamburger');
-const mobileMenu = document.getElementById('mobileMenu');
+document.documentElement.classList.add('js');
 
-hamburger.addEventListener('click', () => {
-  mobileMenu.classList.toggle('open');
-});
-
-function closeMobile() {
-  mobileMenu.classList.remove('open');
-}
-
-// Smooth scroll offset for fixed nav
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    const offset = 80;
-    const top = target.getBoundingClientRect().top + window.scrollY - offset;
-    window.scrollTo({ top, behavior: 'smooth' });
-  });
-});
-
-
-// Hero carousel
+// Phone menu
 (function () {
-  if (!document.getElementById('heroCarousel')) return;
-  const track = document.querySelector('.carousel-track');
-  const slides = document.querySelectorAll('.carousel-slide');
-  const dots = document.querySelectorAll('.dot');
-  const total = slides.length;
-  let current = 0;
-  let timer;
+  const toggle = document.getElementById('menuToggle');
+  const menu = document.getElementById('siteMenu');
 
-  function goTo(index) {
-    current = (index + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+  function setOpen(open) {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
   }
 
-  function next() { goTo(current + 1); }
-  function prev() { goTo(current - 1); }
-
-  function startAuto() {
-    timer = setInterval(next, 4000);
-  }
-  function resetAuto() {
-    clearInterval(timer);
-    startAuto();
-  }
-
-  document.querySelector('.carousel-next').addEventListener('click', () => { next(); resetAuto(); });
-  document.querySelector('.carousel-prev').addEventListener('click', () => { prev(); resetAuto(); });
-  dots.forEach((dot, i) => dot.addEventListener('click', () => { goTo(i); resetAuto(); }));
-
-  // Pause on hover
-  const carousel = document.getElementById('heroCarousel');
-  carousel.addEventListener('mouseenter', () => clearInterval(timer));
-  carousel.addEventListener('mouseleave', startAuto);
-
-  // Touch swipe support
-  let touchStartX = 0;
-  carousel.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-  carousel.addEventListener('touchend', e => {
-    const delta = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(delta) > 40) { delta > 0 ? next() : prev(); resetAuto(); }
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('open')));
+  menu.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) {
+      setOpen(false);
+      toggle.focus();
+    }
   });
-
-  startAuto();
 })();
 
-// Scroll-in animation for cards (index page)
-const scrollObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.style.opacity = '1';
-      entry.target.style.transform = 'translateY(0)';
-    }
-  });
-}, { threshold: 0.1 });
+// Home page photo carousel
+(function () {
+  const carousel = document.getElementById('heroCarousel');
+  if (!carousel) return;
 
-document.querySelectorAll('.card, .price-table').forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(24px)';
-  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
-  scrollObserver.observe(el);
+  const DELAY = 5000;
+  const list = carousel.querySelector('.carousel-slides');
+  const slides = [...carousel.querySelectorAll('.carousel-slide')];
+  const dots = [...carousel.querySelectorAll('.carousel-dot')];
+  const toggle = carousel.querySelector('[data-carousel="toggle"]');
+  let current = 0;
+  let timer = null;
+  let hovering = false;
+  // Visitors who ask their device for less motion start on a still photo
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function load(index) {
+    const img = slides[(index + slides.length) % slides.length].querySelector('img');
+    if (!img.dataset.src) return;
+    img.srcset = img.dataset.srcset;
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+    delete img.dataset.srcset;
+  }
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    load(current);
+    load(current + 1);
+    slides.forEach((slide, i) => slide.classList.toggle('is-active', i === current));
+    dots.forEach((dot, i) => {
+      if (i === current) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    schedule();
+  }
+
+  function schedule() {
+    clearTimeout(timer);
+    const running = !paused && !hovering && !document.hidden && !carousel.querySelector(':focus-visible');
+    if (running) timer = setTimeout(() => show(current + 1), DELAY);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    carousel.classList.toggle('is-paused', paused);
+    toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+    // Only announce photo changes the visitor asked for
+    list.setAttribute('aria-live', paused ? 'polite' : 'off');
+    schedule();
+  }
+
+  carousel.querySelector('[data-carousel="prev"]').addEventListener('click', () => show(current - 1));
+  carousel.querySelector('[data-carousel="next"]').addEventListener('click', () => show(current + 1));
+  toggle.addEventListener('click', () => setPaused(!paused));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+
+  carousel.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; schedule(); } });
+  carousel.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  carousel.addEventListener('focusin', schedule);
+  carousel.addEventListener('focusout', () => setTimeout(schedule));
+  document.addEventListener('visibilitychange', schedule);
+
+  let startX = 0;
+  carousel.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  carousel.addEventListener('touchend', e => {
+    const distance = startX - e.changedTouches[0].clientX;
+    if (Math.abs(distance) > 40) show(current + (distance > 0 ? 1 : -1));
+  });
+
+  setPaused(paused);
+  // Fetch the second photo once the page itself has finished loading
+  window.addEventListener('load', () => load(1));
+})();
+
+// Order links preselect the matching item in the form
+document.querySelectorAll('[data-order]').forEach(link => {
+  link.addEventListener('click', () => {
+    const option = document.querySelector(`input[name="product"][value="${link.dataset.order}"]`);
+    if (option) option.checked = true;
+  });
 });
 
-// Scroll-in animation for gallery cards
-const galleryObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-    }
-  });
-}, { threshold: 0.08 });
+// Order dates cannot be in the past
+(function () {
+  const date = document.getElementById('date');
+  if (!date) return;
+  const now = new Date();
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  date.min = now.toISOString().slice(0, 10);
+})();
 
-document.querySelectorAll('.gallery-card').forEach(el => {
-  galleryObserver.observe(el);
-});
+// Show the phone order bar only while the hero button and the order form are off screen
+(function () {
+  const bar = document.getElementById('orderBar');
+  if (!bar) return;
+  const visible = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    bar.classList.toggle('is-hidden', visible.size > 0);
+  });
+  document.querySelectorAll('.hero-actions, #contact, .cta .btn-primary').forEach(el => observer.observe(el));
+})();
