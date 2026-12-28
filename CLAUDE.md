@@ -4,36 +4,41 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project overview
 
-Static HTML/CSS/JS website for "Bakes By Pri" - a made-to-order eggless bakery. Hosted at pribakes.net and deployed via Netlify (the contact form uses `data-netlify="true"` for serverless form handling).
+Static HTML/CSS/JS website for "Bakes By Pri", a made-to-order bakery with eggless options. Live at https://bakesbypri.com/ and deployed via Netlify.
 
 No build system, no package manager, no framework. Open any `.html` file directly in a browser to preview.
 
 ## File layout
 
-- `index.html` - Single-page landing site (hero, bakes, events, pricing, contact form)
-- `gallery.html` - Gallery page with categorized bake cards using real Unsplash images
-- `style.css` - Shared stylesheet for both pages (design tokens, nav, hero, all index sections, footer)
-- `gallery.css` - Gallery-only styles imported after `style.css` on the gallery page
-- `script.js` - Shared JS (mobile nav, smooth scroll, hero carousel, scroll-in animations via IntersectionObserver); loaded by both pages
+- `index.html` - Home page: hero carousel, bakes, recent cakes, occasions, menu and flavors, order form
+- `birthday-cakes.html` - Birthday cakes landing page, with ordering steps and questions
+- `gallery.html` - Photo gallery
+- `thank-you.html` - Shown after the order form is sent (noindex)
+- `style.css` - Shared stylesheet for all pages above
+- `script.js` - Shared JS: phone menu, hero carousel, order form preselection, phone order bar
+- `images/web/` - Web-sized photos used by the site. Other files in `images/` are originals and are not used by the pages
+- `og-image.jpg` - 1200x630 picture shown when a link is shared
+- `robots.txt`, `sitemap.xml` - Add new pages to the sitemap
 - `flyer-cake-options.html` - Standalone print-optimized A4 menu/flyer; has its own inline styles and a separate color palette - do not import `style.css` into it
+
+The header and footer are repeated in each page, so change all of them together.
 
 ## Design system (style.css)
 
-All tokens are CSS custom properties on `:root`:
+Tokens are CSS custom properties on `:root`.
 
-- **Palette:** `--ivory` / `--ivory-dark` / `--parchment` backgrounds; `--green` (#2d5a3d) primary; `--rose` (#9e5550) accent; `--gold` (#7a6318) accent
-- **Typography:** `--font-cursive` (Great Vibes, script headings), `--font-serif` (Fraunces, display/card headings), `--font-sans` (DM Sans, body)
-- **Accessibility rule:** `--rose`, `--gold`, and `--text*` values are WCAG AA-compliant on ivory/white. `--rose-light`, `--gold-deco`, `--gold-light` are decorative-only and must not be used for text
-- **Elevation:** `--shadow` (resting), `--shadow-hover` (hover state), `--radius: 10px`
+- **Palette:** ivory backgrounds; `--green` and `--green-dark` primary; `--rose` for buttons and links
+- **Typography:** `--font-cursive` (Great Vibes, logo only), `--font-serif` (Fraunces, headings), `--font-sans` (DM Sans, body)
+- **Accessibility:** text needs 4.5:1 contrast. `--gold-light` is for text on `--green-dark` only. Controls are at least 44px tall
+
+## Photos
+
+Use real `<img>` tags with a descriptive file name and alt text, not CSS backgrounds, so that search engines can index them. Save WebP copies at about 480, 800 and 1200px wide as `images/web/<name>-<width>.webp`, and list them in `srcset`. Do not show customer names.
 
 ## Hero carousel (index.html)
 
-Slides are CSS background images on `.carousel-slide` divs - class names like `.cake-img`, `.cupcake-img` etc. map to `background-image` rules in `style.css`. New slides require adding both a div in the HTML and a CSS rule.
-
-## Gallery images
-
-Gallery cards use inline `style="background-image: url('...')"` with Unsplash URLs. The `.gallery-card` starts `opacity: 0; transform: translateY(24px)` and becomes visible when `script.js` adds the `.visible` class via IntersectionObserver.
+To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
 
 ## Deployment
 
-Netlify. The contact form (`#contactForm`) uses `data-netlify="true"` and `data-netlify-honeypot="bot-field"` - preserve these attributes when editing the form. The canonical domain is `https://pribakes.net/`.
+Netlify. The order form (`#contactForm`) uses Netlify Forms: preserve `name="order-request"`, `method="POST"`, `data-netlify="true"` and `data-netlify-honeypot="bot-field"`. The canonical domain is `https://bakesbypri.com/`, and canonical URLs leave out `.html`.

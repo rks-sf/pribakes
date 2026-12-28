@@ -3,337 +3,309 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bakes By Pri — Eggless Handcrafted Cakes & Baked Goods, Made to Order</title>
-  <meta name="description" content="Bakes By Pri offers handcrafted cheesecakes, tres leches, coffee cakes, scones, biscotti and cupcakes — made from scratch with the finest ingredients. Fully customizable, eggless options available. No occasion too large or too small." />
-  <meta name="keywords" content="eggless baker, eggless cakes, custom cakes, cheesecake, tres leches, coffee cake, scones, biscotti, cupcakes, made to order, handcrafted, birthday cake, wedding cake, event catering, eggless desserts" />
-  <meta name="robots" content="index, follow" />
-  <meta name="author" content="Bakes By Pri" />
-  <link rel="canonical" href="https://pribakes.net/" />
+  <title>Custom Cakes &amp; Eggless Bakes, Made to Order | Bakes By Pri</title>
+  <meta name="description" content="Custom birthday cakes, cupcakes, cheesecakes and desserts, baked from scratch to order by Pri. Eggless options available. See prices and request a quote." />
+  <link rel="canonical" href="https://bakesbypri.com/" />
 
-  <!-- Open Graph — controls how the link looks when shared on Facebook, Instagram, WhatsApp -->
+  <!-- How the link looks when shared on WhatsApp, Facebook, iMessage -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pribakes.net/" />
-  <meta property="og:title" content="Bakes By Pri — Eggless Handcrafted Cakes & Baked Goods, Made to Order" />
-  <meta property="og:description" content="Eggless cheesecakes, tres leches, coffee cakes, scones, biscotti and more — made from scratch with the finest ingredients. Fully customizable, made to order." />
-  <meta property="og:image" content="https://pribakes.net/og-image.jpg" />
+  <meta property="og:url" content="https://bakesbypri.com/" />
+  <meta property="og:title" content="Custom Cakes &amp; Eggless Bakes, Made to Order | Bakes By Pri" />
+  <meta property="og:description" content="Custom birthday cakes, cupcakes, cheesecakes and desserts, baked from scratch to order by Pri. Eggless options available. See prices and request a quote." />
+  <meta property="og:image" content="https://bakesbypri.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lavender buttercream cake with piped rosettes and gold pearls" />
   <meta property="og:site_name" content="Bakes By Pri" />
   <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Bakes By Pri — Eggless Handcrafted Cakes & Baked Goods, Made to Order" />
-  <meta name="twitter:description" content="Eggless cheesecakes, tres leches, coffee cakes, scones, biscotti and more — made from scratch with the finest ingredients. Fully customizable." />
-  <meta name="twitter:image" content="https://pribakes.net/og-image.jpg" />
 
-  <!-- Fonts -->
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#1a3326" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 
-  <!-- JSON-LD Structured Data — helps Google identify this as a local bakery -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Bakery",
+    "@id": "https://bakesbypri.com/#bakery",
     "name": "Bakes By Pri",
-    "description": "Eggless handcrafted cakes and baked goods made from scratch with the finest ingredients. Fully customizable orders for any occasion.",
-    "url": "https://pribakes.net",
-    "image": "https://pribakes.net/og-image.jpg",
+    "description": "Custom cakes, cupcakes and desserts made from scratch to order, with eggless options available.",
+    "url": "https://bakesbypri.com/",
+    "image": "https://bakesbypri.com/og-image.jpg",
+    "logo": "https://bakesbypri.com/apple-touch-icon.png",
     "priceRange": "$$",
     "servesCuisine": "Bakery",
-    "hasMenu": "https://pribakes.net/#pricing",
-    "offers": [
-      { "@type": "Offer", "name": "Classic Cheesecake", "price": "45", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Tres Leches", "price": "40", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Coffee Cake", "price": "38", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Cupcakes (6-pack)", "price": "24", "priceCurrency": "USD" }
+    "hasMenu": "https://bakesbypri.com/#pricing",
+    "sameAs": [
+      "https://www.instagram.com/bakes.by.pri"
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <nav class="nav">
+  <header class="nav">
     <div class="nav-inner">
-      <a href="#home" class="logo">
-        <span class="logo-script">Bakes By </span><span class="logo-block">PRI</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#featured">Our Bakes</a></li>
-        <li><a href="#events">Events</a></li>
-        <li><a href="#pricing">Pricing</a></li>
+      <a href="#home" class="logo" aria-label="Bakes By Pri, home"><span class="logo-script">Bakes By</span> <span class="logo-block">PRI</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+      <nav id="siteMenu" class="site-menu" aria-label="Main">
+      <ul>
+        <li><a href="#pricing">Menu and prices</a></li>
+        <li><a href="birthday-cakes.html">Birthday cakes</a></li>
         <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="#contact">Order</a></li>
+        <li><a href="#contact" class="btn-primary">Order</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+      </nav>
     </div>
-    <ul class="mobile-menu" id="mobileMenu">
-      <li><a href="#featured" onclick="closeMobile()">Our Bakes</a></li>
-      <li><a href="#events" onclick="closeMobile()">Events</a></li>
-      <li><a href="#pricing" onclick="closeMobile()">Pricing</a></li>
-      <li><a href="gallery.html" onclick="closeMobile()">Gallery</a></li>
-      <li><a href="#contact" onclick="closeMobile()">Order</a></li>
-    </ul>
-  </nav>
+  </header>
 
-  <!-- HERO -->
-  <section class="hero" id="home">
-    <div class="hero-content">
-      <p class="hero-eyebrow">Handcrafted with Heart</p>
-      <h1><span class="script">Bakes By</span><span class="block">PRI</span></h1>
-      <p class="hero-tagline">The finest ingredients. Made from scratch — and customized just for you.</p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn-primary">Contact Us to Order</a>
-        <a href="#featured" class="btn-secondary">See Our Bakes</a>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="carousel" id="heroCarousel" aria-label="Featured bakes slideshow">
-        <div class="carousel-track">
-          <div class="carousel-slide cake-img active" role="img" aria-label="Classic New York cheesecake slice"></div>
-          <div class="carousel-slide cupcake-img" role="img" aria-label="Frosted strawberry cupcakes"></div>
-          <div class="carousel-slide tres-img" role="img" aria-label="Tres leches cream cake"></div>
-          <div class="carousel-slide scone-img" role="img" aria-label="Freshly baked scones with jam"></div>
-        </div>
-        <button class="carousel-btn carousel-prev" aria-label="Previous image">&#8249;</button>
-        <button class="carousel-btn carousel-next" aria-label="Next image">&#8250;</button>
-        <div class="carousel-dots">
-          <button class="dot active" aria-label="Slide 1"></button>
-          <button class="dot" aria-label="Slide 2"></button>
-          <button class="dot" aria-label="Slide 3"></button>
-          <button class="dot" aria-label="Slide 4"></button>
+  <main id="main">
+
+    <!-- HERO: to add a slide, copy an <li> and a dot button. Slides after the first use data-src/data-srcset so they load only when needed. -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <h1>Custom cakes, baked from scratch</h1>
+        <p>Birthday cakes, cupcakes and desserts, designed around your celebration and made to order by Pri. Eggless options available.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Start your order</a>
+          <a href="#pricing" class="text-link">See menu and prices</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ABOUT STRIP -->
-  <section class="about-strip">
-    <div class="container">
-      <p>No shortcuts. No mixes. Every bite made from scratch with the finest ingredients — customized and made to order, just for you.</p>
-    </div>
-  </section>
-
-  <!-- FEATURED BAKES -->
-  <section class="featured" id="featured">
-    <div class="container">
-      <h2 class="section-title">Our Signature Bakes</h2>
-      <p class="section-sub">A selection of our most-loved creations</p>
-
-      <div class="grid">
-
-        <div class="card">
-          <div class="card-img cake-img" role="img" aria-label="Classic New York cheesecake slice on a white plate"></div>
-          <div class="card-body">
-            <h3>Classic Cheesecake</h3>
-            <p>Slow-baked New York style cheesecake on a buttery graham-cracker crust. Creamy, dense, and irresistible.</p>
-            <span class="tag">Bestseller</span>
+      <div class="carousel" id="heroCarousel" role="group" aria-roledescription="carousel" aria-label="Cakes and desserts by Pri">
+        <ul class="carousel-slides">
+          <li class="carousel-slide is-active"><img src="images/web/lavender-rosette-cake-800.webp" srcset="images/web/lavender-rosette-cake-480.webp 480w, images/web/lavender-rosette-cake-800.webp 800w, images/web/lavender-rosette-cake-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="919" alt="Lavender buttercream cake with piped rosettes and gold pearls" fetchpriority="high" style="object-position: 50% 35%" /></li>
+          <li class="carousel-slide"><img data-src="images/web/red-rose-gold-cake-800.webp" data-srcset="images/web/red-rose-gold-cake-480.webp 480w, images/web/red-rose-gold-cake-800.webp 800w, images/web/red-rose-gold-cake-1172.webp 1172w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="956" alt="Deep red birthday cake with sugar roses and gold spheres" /></li>
+          <li class="carousel-slide"><img data-src="images/web/chocolate-cupcakes-box-800.webp" data-srcset="images/web/chocolate-cupcakes-box-480.webp 480w, images/web/chocolate-cupcakes-box-800.webp 800w, images/web/chocolate-cupcakes-box-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="600" alt="Box of twelve chocolate cupcakes with piped frosting and gold pearls" /></li>
+          <li class="carousel-slide"><img data-src="images/web/mocha-gold-birthday-cake-800.webp" data-srcset="images/web/mocha-gold-birthday-cake-480.webp 480w, images/web/mocha-gold-birthday-cake-800.webp 800w, images/web/mocha-gold-birthday-cake-896.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="1067" alt="Mocha and cream buttercream birthday cake with gold leaf" style="object-position: 50% 60%" /></li>
+          <li class="carousel-slide"><img data-src="images/web/oh-baby-shower-cake-800.webp" data-srcset="images/web/oh-baby-shower-cake-480.webp 480w, images/web/oh-baby-shower-cake-800.webp 800w, images/web/oh-baby-shower-cake-896.webp 896w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="1071" alt="Pink and aqua buttercream baby shower cake with a gold Oh Baby topper" /></li>
+          <li class="carousel-slide"><img data-src="images/web/yellow-smiley-cake-800.webp" data-srcset="images/web/yellow-smiley-cake-480.webp 480w, images/web/yellow-smiley-cake-800.webp 800w, images/web/yellow-smiley-cake-871.webp 871w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="980" alt="Yellow speckled cake with a smiling face on top" /></li>
+          <li class="carousel-slide"><img data-src="images/web/pistachio-cream-dessert-cups-800.webp" data-srcset="images/web/pistachio-cream-dessert-cups-480.webp 480w, images/web/pistachio-cream-dessert-cups-800.webp 800w, images/web/pistachio-cream-dessert-cups-1070.webp 1070w" sizes="(max-width: 860px) 100vw, 50vw" width="800" height="1047" alt="Square dessert cups topped with cream and chopped pistachios" /></li>
+        </ul>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-carousel="prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <div class="carousel-dots">
+            <button type="button" class="carousel-dot" aria-label="Show photo 1 of 7" aria-current="true"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 2 of 7"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 3 of 7"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 4 of 7"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 5 of 7"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 6 of 7"></button>
+            <button type="button" class="carousel-dot" aria-label="Show photo 7 of 7"></button>
           </div>
+          <button type="button" class="carousel-btn" data-carousel="toggle" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-pause" d="M9 6v12M15 6v12" /><path class="icon-play" d="M8 5l11 7-11 7z" /></svg></button>
+          <button type="button" class="carousel-btn" data-carousel="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
-
-        <div class="card">
-          <div class="card-img tres-img" role="img" aria-label="Tres leches cake topped with fresh whipped cream"></div>
-          <div class="card-body">
-            <h3>Tres Leches</h3>
-            <p>Light sponge soaked in three milks, crowned with fresh whipped cream. A celebration in every slice.</p>
-            <span class="tag">Fan Favourite</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img coffee-img" role="img" aria-label="Coffee cake with cinnamon streusel topping"></div>
-          <div class="card-body">
-            <h3>Coffee Cake</h3>
-            <p>Tender crumb layered with cinnamon streusel and a hint of espresso. Perfect with your morning cup.</p>
-            <span class="tag">Seasonal Special</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img scone-img" role="img" aria-label="Freshly baked golden savory scones on a wooden board"></div>
-          <div class="card-body">
-            <h3>Savory Scones</h3>
-            <p>Small-batch, flaky golden scones — herb &amp; cheese or classic plain. Made fresh and wrapped with care.</p>
-            <span class="tag">Limited Batch</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img biscotti-img" role="img" aria-label="Handmade almond biscotti stacked on parchment paper"></div>
-          <div class="card-body">
-            <h3>Almond Biscotti</h3>
-            <p>Handmade twice-baked almond biscotti — perfectly crisp, not too sweet, and deeply satisfying.</p>
-            <span class="tag">Limited Edition</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-img cupcake-img" role="img" aria-label="Frosted vanilla and chocolate cupcakes with swirled icing"></div>
-          <div class="card-body">
-            <h3>Cupcakes</h3>
-            <p>Moist, fluffy cupcakes with swirls of house-made frosting. Available in vanilla, chocolate, and seasonal flavors — fully customizable.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
-        </div>
-
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EVENTS & CELEBRATIONS -->
-  <section class="events" id="events">
-    <div class="container">
-      <p class="section-eyebrow">Catering · Gifting · Celebrations</p>
-      <h2 class="section-title">Made for Every Moment</h2>
-      <p class="events-lead">Our catering, gifting, and events team is ready to fill your event or celebration with a custom selection of Bakes By Pri's best creations. The finest ingredients. Made from scratch. No occasion too large — or too small.</p>
+    <section class="promise" aria-label="Good to know">
+      <ul class="container">
+        <li>No mixes, always from scratch</li>
+        <li>Custom cakes from $60</li>
+        <li>Pri replies within 24 hours</li>
+      </ul>
+    </section>
 
-      <div class="events-grid">
-
-        <div class="event-card">
-          <div class="event-icon">&#x1F382;</div>
-          <h3>Birthdays &amp; Milestones</h3>
-          <p>Custom cakes, cupcake towers, and dessert spreads tailored to your theme, flavors, and guest count.</p>
+    <!-- FEATURED BAKES -->
+    <section class="section" id="featured">
+      <div class="container">
+        <h2>What are you celebrating with?</h2>
+        <div class="grid-4">
+        <article class="product">
+          <img src="images/web/mocha-gold-birthday-cake-800.webp" srcset="images/web/mocha-gold-birthday-cake-480.webp 480w, images/web/mocha-gold-birthday-cake-800.webp 800w, images/web/mocha-gold-birthday-cake-896.webp 896w" sizes="(max-width: 700px) 46vw, 260px" width="800" height="1067" alt="Mocha and cream buttercream birthday cake with gold leaf" loading="lazy" decoding="async" />
+          <h3>Celebration cakes</h3>
+          <p>From $60</p>
+          <a href="#contact" data-order="Celebration cake" class="text-link">Order celebration cakes</a>
+        </article>
+        <article class="product">
+          <img src="images/web/chocolate-cupcakes-box-800.webp" srcset="images/web/chocolate-cupcakes-box-480.webp 480w, images/web/chocolate-cupcakes-box-800.webp 800w, images/web/chocolate-cupcakes-box-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 260px" width="800" height="600" alt="Box of twelve chocolate cupcakes with piped frosting and gold pearls" loading="lazy" decoding="async" />
+          <h3>Cupcakes</h3>
+          <p>6 for $24, 12 for $42</p>
+          <a href="#contact" data-order="Cupcakes" class="text-link">Order cupcakes</a>
+        </article>
+        <article class="product">
+          <img src="images/web/berry-swirl-cheesecake-800.webp" srcset="images/web/berry-swirl-cheesecake-480.webp 480w, images/web/berry-swirl-cheesecake-800.webp 800w" sizes="(max-width: 700px) 46vw, 260px" width="800" height="1192" alt="Whole baked cheesecake with a pink berry swirl and crumb crust" loading="lazy" decoding="async" />
+          <h3>Cheesecakes</h3>
+          <p>From $45</p>
+          <a href="#contact" data-order="Cheesecake" class="text-link">Order cheesecakes</a>
+        </article>
+        <article class="product">
+          <img src="images/web/pistachio-cream-dessert-cups-800.webp" srcset="images/web/pistachio-cream-dessert-cups-480.webp 480w, images/web/pistachio-cream-dessert-cups-800.webp 800w, images/web/pistachio-cream-dessert-cups-1070.webp 1070w" sizes="(max-width: 700px) 46vw, 260px" width="800" height="1047" alt="Square dessert cups topped with cream and chopped pistachios" loading="lazy" decoding="async" />
+          <h3>Dessert cups</h3>
+          <p>Ask Pri for a quote</p>
+          <a href="#contact" data-order="Dessert cups" class="text-link">Order dessert cups</a>
+        </article>
         </div>
-
-        <div class="event-card">
-          <div class="event-icon">&#x1F492;</div>
-          <h3>Weddings &amp; Showers</h3>
-          <p>Elegant multi-tier cakes, favor boxes, and custom dessert tables that make every moment unforgettable.</p>
-        </div>
-
-        <div class="event-card">
-          <div class="event-icon">&#x1F4BC;</div>
-          <h3>Corporate &amp; Office</h3>
-          <p>Branded gift boxes, team celebrations, and catered trays of fresh-baked goods for any size team.</p>
-        </div>
-
-        <div class="event-card">
-          <div class="event-icon">&#x1F381;</div>
-          <h3>Gift Boxes</h3>
-          <p>Curated assortments of our signature bakes, beautifully packaged and sealed — perfect for any occasion.</p>
-        </div>
-
-        <div class="event-card">
-          <div class="event-icon">&#x1F33F;</div>
-          <h3>Holiday &amp; Seasonal</h3>
-          <p>Limited-edition seasonal creations for Diwali, Christmas, Mother's Day, and more — pre-order to reserve yours.</p>
-        </div>
-
-        <div class="event-card">
-          <div class="event-icon">&#x2728;</div>
-          <h3>Custom Orders</h3>
-          <p>Have something unique in mind? Tell us your vision and Pri will bring it to life — from scratch, just for you.</p>
-        </div>
-
       </div>
+    </section>
 
-      <div class="events-cta">
-        <p>Ready to plan your event?</p>
-        <a href="#contact" class="btn-primary">Get in Touch</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section class="pricing" id="pricing">
-    <div class="container">
-      <h2 class="section-title">Pricing Guide</h2>
-      <p class="section-sub">All items are made to order and fully customizable. Prices vary by size.</p>
-
-      <div class="price-tables">
-
-        <div class="price-table">
-          <h3>Cakes</h3>
-          <ul>
-            <li><span>Classic Cheesecake</span><span>from $45</span></li>
-            <li><span>Tres Leches (6")</span><span>from $40</span></li>
-            <li><span>Tres Leches (8")</span><span>from $55</span></li>
-            <li><span>Coffee Cake</span><span>from $38</span></li>
-            <li><span>Custom Celebration Cake</span><span>from $60</span></li>
-          </ul>
+    <!-- RECENT CAKES -->
+    <section class="section section-tint" id="recent">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cakes Pri has made</h2>
+          <a href="gallery.html" class="text-link">See the full gallery</a>
         </div>
-
-        <div class="price-table">
-          <h3>Baked Goods</h3>
-          <ul>
-            <li><span>Savory Scones (6-pack)</span><span>$18</span></li>
-            <li><span>Almond Biscotti (6-pack)</span><span>$16</span></li>
-            <li><span>Cupcakes (6-pack)</span><span>$24</span></li>
-            <li><span>Cupcakes (12-pack)</span><span>$42</span></li>
-            <li><span>Assorted Gift Box</span><span>from $35</span></li>
-          </ul>
+        <div class="grid-4">
+          <figure class="tile">
+            <img src="images/web/red-rose-gold-cake-800.webp" srcset="images/web/red-rose-gold-cake-480.webp 480w, images/web/red-rose-gold-cake-800.webp 800w, images/web/red-rose-gold-cake-1172.webp 1172w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="956" alt="Deep red birthday cake with sugar roses and gold spheres" loading="lazy" decoding="async" />
+            <figcaption><strong>Red with sugar roses</strong></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/oh-baby-shower-cake-800.webp" srcset="images/web/oh-baby-shower-cake-480.webp 480w, images/web/oh-baby-shower-cake-800.webp 800w, images/web/oh-baby-shower-cake-896.webp 896w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1071" alt="Pink and aqua buttercream baby shower cake with a gold Oh Baby topper" loading="lazy" decoding="async" />
+            <figcaption><strong>Oh Baby shower cake</strong></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/vintage-50th-birthday-cake-800.webp" srcset="images/web/vintage-50th-birthday-cake-480.webp 480w, images/web/vintage-50th-birthday-cake-800.webp 800w, images/web/vintage-50th-birthday-cake-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="657" alt="White and gold 50th birthday cake with a vintage style label" loading="lazy" decoding="async" style="object-position: 42% 50%" />
+            <figcaption><strong>Vintage 50th birthday</strong></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/yellow-smiley-cake-800.webp" srcset="images/web/yellow-smiley-cake-480.webp 480w, images/web/yellow-smiley-cake-800.webp 800w, images/web/yellow-smiley-cake-871.webp 871w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="980" alt="Yellow speckled cake with a smiling face on top" loading="lazy" decoding="async" />
+            <figcaption><strong>A smile in yellow</strong></figcaption>
+          </figure>
         </div>
-
       </div>
+    </section>
 
-      <p class="price-note">Prices listed are starting prices. Final pricing depends on size, flavor, and custom decoration. Contact us for a personalized quote.</p>
-    </div>
-  </section>
+    <!-- OCCASIONS -->
+    <section class="section" id="events">
+      <div class="container split">
+        <div>
+          <h2>Made for every moment</h2>
+          <p class="lead">One cake for a family dinner or a full dessert table for a crowd. Tell Pri the occasion and the guest count.</p>
+        </div>
+        <dl class="occasions">
+          <div><dt><a href="birthday-cakes.html">Birthdays and milestones</a></dt><dd>Custom cakes, cupcakes and dessert spreads built around your theme, flavors and number of guests.</dd></div>
+          <div><dt>Weddings and showers</dt><dd>Tiered cakes, favor boxes and custom dessert tables.</dd></div>
+          <div><dt>Office and corporate</dt><dd>Gift boxes, team celebrations and trays of fresh bakes.</dd></div>
+          <div><dt>Diwali, Christmas and Mother&rsquo;s Day</dt><dd>Seasonal bakes and assorted gift boxes to preorder.</dd></div>
+        </dl>
+      </div>
+    </section>
 
-  <!-- CONTACT / ORDER -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <h2 class="section-title">Contact Us to Order</h2>
-      <p class="section-sub">Fill in the form below and Pri will get back to you within 24 hours.</p>
+    <!-- PRICING -->
+    <section class="section section-tint" id="pricing">
+      <div class="container">
+        <h2>Menu and prices</h2>
+        <div class="grid-2">
+          <div>
+            <h3>Cakes</h3>
+            <ul class="prices">
+            <li><span>Custom celebration cake</span><span>from $60</span></li>
+            <li><span>Classic cheesecake</span><span>from $45</span></li>
+            <li><span>Tres leches, 6 inch</span><span>from $40</span></li>
+            <li><span>Tres leches, 8 inch</span><span>from $55</span></li>
+            <li><span>Coffee cake</span><span>from $38</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Small bakes</h3>
+            <ul class="prices">
+            <li><span>Cupcakes, 6</span><span>$24</span></li>
+            <li><span>Cupcakes, 12</span><span>$42</span></li>
+            <li><span>Savory scones, 6</span><span>$18</span></li>
+            <li><span>Almond biscotti, 6</span><span>$16</span></li>
+            <li><span>Assorted gift box</span><span>from $35</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">The final price depends on size, flavor and decoration. Pri will send you a quote.</p>
 
-      <form class="contact-form" id="contactForm" name="order-request" method="POST" data-netlify="true" data-netlify-honeypot="bot-field">
-        <p style="display:none"><label>Don't fill this out: <input name="bot-field" /></label></p>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Your Name *</label>
-            <input type="text" id="name" name="name" placeholder="Jane Smith" required />
+        <h3 class="flavors-title" id="flavors">Choose your cake flavors</h3>
+        <dl class="flavors">
+          <div><dt>Cake</dt><dd>Vanilla, chocolate, lemon, red velvet, strawberry, espresso, funfetti, cookies and cream, pistachio, coconut</dd></div>
+          <div><dt>Filling</dt><dd>Chocolate ganache, vanilla custard, coconut custard, coconut pecan, rasmalai, mango, pineapple, cookies and cream, Nutella, Biscoff, strawberry, raspberry</dd></div>
+          <div><dt>Frosting</dt><dd>Vanilla, chocolate, chocolate fudge, salted caramel, lemon, lavender, strawberry, raspberry, Oreo, espresso, cream cheese</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- CONTACT / ORDER -->
+    <section class="section contact" id="contact">
+      <div class="container split">
+        <div>
+          <h2>Tell Pri what you have in mind</h2>
+          <p class="lead">Send a few details and Pri will reply within 24 hours with ideas and a quote.</p>
+          <p>Prefer to message? Find Pri on <a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram @bakes.by.pri</a>.</p>
+        </div>
+        <!-- Netlify Forms: keep the form name, method, data-netlify and honeypot attributes -->
+        <form class="contact-form" id="contactForm" name="order-request" method="POST" action="/thank-you.html" data-netlify="true" data-netlify-honeypot="bot-field">
+          <p hidden><label>Don&rsquo;t fill this out: <input name="bot-field" /></label></p>
+          <fieldset>
+            <legend>What would you like?</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="product" value="Celebration cake" checked /><span>Celebration cake</span></label>
+              <label class="chip"><input type="radio" name="product" value="Cupcakes" /><span>Cupcakes</span></label>
+              <label class="chip"><input type="radio" name="product" value="Cheesecake" /><span>Cheesecake</span></label>
+              <label class="chip"><input type="radio" name="product" value="Dessert cups" /><span>Dessert cups</span></label>
+              <label class="chip"><input type="radio" name="product" value="Something else" /><span>Something else</span></label>
+            </div>
+          </fieldset>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date needed</label>
+              <input type="date" id="date" name="date" />
+            </div>
+            <div class="form-group">
+              <label for="guests">Number of guests</label>
+              <input type="number" id="guests" name="guests" min="1" inputmode="numeric" />
+            </div>
           </div>
           <div class="form-group">
-            <label for="email">Email Address *</label>
-            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="phone">Phone / WhatsApp</label>
-            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" />
+            <label for="items">Size, flavors, theme and colors (required)</label>
+            <textarea id="items" name="items" rows="4" required></textarea>
           </div>
           <div class="form-group">
-            <label for="date">Needed By Date</label>
-            <input type="date" id="date" name="date" />
+            <label for="notes">Allergies or dietary needs, including eggless</label>
+            <input type="text" id="notes" name="notes" />
           </div>
-        </div>
-        <div class="form-group full">
-          <label for="items">What are you ordering? *</label>
-          <textarea id="items" name="items" rows="4" placeholder="e.g. 1× Cheesecake (8"), 12× Cupcakes (vanilla), Gift Box..." required></textarea>
-        </div>
-        <div class="form-group full">
-          <label for="notes">Special Requests / Allergies</label>
-          <textarea id="notes" name="notes" rows="3" placeholder="Dietary needs, dedications, custom decoration ideas..."></textarea>
-        </div>
-        <button type="submit" class="btn-primary btn-submit">Send My Request</button>
-      </form>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your name (required)</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone or WhatsApp</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email (required)</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+          </div>
+          <button type="submit" class="btn-primary">Send my request</button>
+        </form>
+      </div>
+    </section>
 
-    </div>
-  </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-logo">
-        <span class="logo-script">Bakes By </span><span class="logo-block">PRI</span>
-        <p>Made from scratch. Made for you.<br>The finest ingredients, always. — Pri ✦</p>
+      <div>
+        <p class="logo"><span class="logo-script">Bakes By</span> <span class="logo-block">PRI</span></p>
+        <p>Made from scratch. Made for you.</p>
       </div>
-      <div class="footer-links">
-        <a href="#featured">Our Bakes</a>
-        <a href="#events">Events</a>
-        <a href="#pricing">Pricing</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="#contact">Order</a>
-        <a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram</a>
-      </div>
+      <ul class="footer-links">
+        <li><a href="#pricing">Menu and prices</a></li>
+        <li><a href="birthday-cakes.html">Birthday cakes</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="#contact">Order</a></li>
+        <li><a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram @bakes.by.pri</a></li>
+      </ul>
     </div>
-    <p class="footer-copy">&copy; 2026 Bakes By Pri. All rights reserved. Made with love.</p>
+    <p class="container footer-copy">&copy; 2026 Bakes By Pri. All rights reserved.</p>
   </footer>
+
+  <div class="order-bar" id="orderBar"><a href="#contact" class="btn-primary">Start your order</a></div>
 
   <script src="script.js"></script>
 </body>

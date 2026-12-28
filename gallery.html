@@ -3,224 +3,197 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gallery — Bakes By Pri | Handcrafted Cakes & Baked Goods</title>
-  <meta name="description" content="Browse our gallery of handcrafted cakes, cheesecakes, tres leches, cupcakes, scones, biscotti and more. Get inspired for your next custom order from Bakes By Pri." />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://pribakes.net/gallery.html" />
+  <title>Custom Cake &amp; Dessert Gallery | Bakes By Pri</title>
+  <meta name="description" content="Browse custom birthday cakes, shower cakes, cupcakes, cheesecakes and small bakes made from scratch by Pri. Find an idea, then request a quote." />
+  <link rel="canonical" href="https://bakesbypri.com/gallery" />
 
-  <!-- Open Graph -->
+  <!-- How the link looks when shared on WhatsApp, Facebook, iMessage -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pribakes.net/gallery.html" />
-  <meta property="og:title" content="Gallery — Bakes By Pri" />
-  <meta property="og:description" content="Get inspired — browse our gallery of handcrafted cakes and baked goods, made from scratch with the finest ingredients." />
-  <meta property="og:image" content="https://pribakes.net/og-image.jpg" />
+  <meta property="og:url" content="https://bakesbypri.com/gallery" />
+  <meta property="og:title" content="Custom Cake &amp; Dessert Gallery | Bakes By Pri" />
+  <meta property="og:description" content="Browse custom birthday cakes, shower cakes, cupcakes, cheesecakes and small bakes made from scratch by Pri. Find an idea, then request a quote." />
+  <meta property="og:image" content="https://bakesbypri.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lavender buttercream cake with piped rosettes and gold pearls" />
   <meta property="og:site_name" content="Bakes By Pri" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fonts -->
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#1a3326" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400;1,9..144,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Great+Vibes&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="gallery.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- NAV -->
-  <nav class="nav">
+  <header class="nav">
     <div class="nav-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-script">Bakes By </span><span class="logo-block">PRI</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html#featured">Our Bakes</a></li>
-        <li><a href="index.html#events">Events</a></li>
-        <li><a href="index.html#pricing">Pricing</a></li>
+      <a href="index.html" class="logo" aria-label="Bakes By Pri, home"><span class="logo-script">Bakes By</span> <span class="logo-block">PRI</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteMenu">Menu</button>
+      <nav id="siteMenu" class="site-menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html#pricing">Menu and prices</a></li>
+        <li><a href="birthday-cakes.html">Birthday cakes</a></li>
         <li><a href="gallery.html" aria-current="page">Gallery</a></li>
-        <li><a href="index.html#contact">Order</a></li>
+        <li><a href="index.html#contact" class="btn-primary">Order</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+      </nav>
     </div>
-    <ul class="mobile-menu" id="mobileMenu">
-      <li><a href="index.html#featured" onclick="closeMobile()">Our Bakes</a></li>
-      <li><a href="index.html#events" onclick="closeMobile()">Events</a></li>
-      <li><a href="index.html#pricing" onclick="closeMobile()">Pricing</a></li>
-      <li><a href="gallery.html" onclick="closeMobile()">Gallery</a></li>
-      <li><a href="index.html#contact" onclick="closeMobile()">Order</a></li>
-    </ul>
-  </nav>
+  </header>
 
-  <!-- PAGE HERO -->
-  <section class="gallery-hero">
-    <div class="container">
-      <p class="hero-eyebrow">Get Inspired</p>
-      <h1 class="gallery-hero-title"><span class="script">A Taste of</span><span class="block">OUR BAKES</span></h1>
-      <p class="gallery-hero-sub">Every creation is made from scratch with the finest ingredients — and can be customized just for you. Browse below to spark ideas for your next order.</p>
-    </div>
-  </section>
-
-  <!-- GALLERY GRID -->
-  <section class="gallery-section">
-    <div class="container">
-
-      <!-- Cakes -->
-      <h2 class="gallery-category">Cakes &amp; Cheesecakes</h2>
-      <div class="gallery-grid">
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Classic New York Cheesecake.jpg');" role="img" aria-label="Classic New York cheesecake slice on a white plate"></div>
-          <div class="gallery-body">
-            <h3>Classic New York Cheesecake</h3>
-            <p>Slow-baked, ultra-creamy cheesecake on a buttery graham cracker crust. A true crowd-pleaser, available plain or with a seasonal fruit topping.</p>
-            <span class="tag">Bestseller</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/tres-leches.jpg');" role="img" aria-label="Tres leches cream cake topped with cherries"></div>
-          <div class="gallery-body">
-            <h3>Tres Leches</h3>
-            <p>Pillowy sponge soaked in three milks, crowned with fresh whipped cream and seasonal fruit. Light, luscious, and deeply satisfying.</p>
-            <span class="tag">Fan Favourite</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Black-forest-cake.jpg');" role="img" aria-label="Black forest cake with cherries and chocolate shavings"></div>
-          <div class="gallery-body">
-            <h3>Berry Layered Cake</h3>
-            <p>Soft vanilla layers alternated with fresh berry compote and silky cream frosting. Stunning for birthdays, anniversaries, and celebrations.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/coconut-cake.jpg');" role="img" aria-label="Coconut cake with toasted coconut flakes and macarons"></div>
-          <div class="gallery-body">
-            <h3>Honey Cream Layer Cake</h3>
-            <p>Delicate honey-kissed layers stacked with velvety cream and a caramel glaze — a showstopper for any gathering.</p>
-            <span class="tag">Seasonal Special</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/fotor-ai-20260728121540.jpg');" role="img" aria-label="Birthday cake with rose petals and pistachio decoration"></div>
-          <div class="gallery-body">
-            <h3>Classic Birthday Cake</h3>
-            <p>A timeless celebration cake with swirled buttercream piping, fresh floral accents, and your choice of flavor — fully personalized.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Birthday-cake2.jpg');" role="img" aria-label="Blue ombre celebration cake with silver sprinkles"></div>
-          <div class="gallery-body">
-            <h3>Sprinkle Celebration Cake</h3>
-            <p>Vibrant, playful, and absolutely delicious — this colorful buttercream cake is a guaranteed hit at any party or sweet occasion.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Coffee-cake.jpg');" role="img" aria-label="Coffee cake with cinnamon streusel topping"></div>
-          <div class="gallery-body">
-            <h3>Coffee Cake</h3>
-            <p>A tender crumb layered with cinnamon streusel and a hint of espresso. Best paired with a hot cup of coffee on a quiet morning.</p>
-            <span class="tag">Seasonal Special</span>
-          </div>
-        </div>
-
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1>Cakes and bakes by Pri</h1>
+        <p class="lead">Every order is made from scratch and can be changed to suit your celebration. Found one you like? Describe it in your request.</p>
       </div>
+    </section>
 
-      <!-- Baked Goods -->
-      <h2 class="gallery-category">Baked Goods &amp; Treats</h2>
-      <div class="gallery-grid">
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/cupcake.jpg');" role="img" aria-label="Colourful cupcakes with swirled rainbow frosting"></div>
-          <div class="gallery-body">
-            <h3>Cupcakes</h3>
-            <p>Moist, fluffy cupcakes with generous swirls of house-made frosting. Available in vanilla, chocolate, strawberry, and seasonal flavors — or a custom mix.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Celebration cakes</h2>
+          <a href="birthday-cakes.html" class="text-link">About birthday cakes</a>
         </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Scones.jpg');" role="img" aria-label="Golden scones on a cake stand"></div>
-          <div class="gallery-body">
-            <h3>Savory Scones</h3>
-            <p>Small-batch, flaky golden scones — herb &amp; cheese, sun-dried tomato, or classic plain. Made fresh, best enjoyed warm.</p>
-            <span class="tag">Limited Batch</span>
-          </div>
+        <div class="grid-3">
+          <figure class="tile">
+            <img src="images/web/lavender-rosette-cake-800.webp" srcset="images/web/lavender-rosette-cake-480.webp 480w, images/web/lavender-rosette-cake-800.webp 800w, images/web/lavender-rosette-cake-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="919" alt="Lavender buttercream cake with piped rosettes and gold pearls" loading="lazy" decoding="async" />
+            <figcaption><strong>Lavender rosettes</strong><span>Piped buttercream with gold pearls</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/red-rose-gold-cake-800.webp" srcset="images/web/red-rose-gold-cake-480.webp 480w, images/web/red-rose-gold-cake-800.webp 800w, images/web/red-rose-gold-cake-1172.webp 1172w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="956" alt="Deep red birthday cake with sugar roses and gold spheres" loading="lazy" decoding="async" />
+            <figcaption><strong>Red with sugar roses</strong><span>Deep red with roses and gold spheres</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/mocha-gold-birthday-cake-800.webp" srcset="images/web/mocha-gold-birthday-cake-480.webp 480w, images/web/mocha-gold-birthday-cake-800.webp 800w, images/web/mocha-gold-birthday-cake-896.webp 896w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1067" alt="Mocha and cream buttercream birthday cake with gold leaf" loading="lazy" decoding="async" style="object-position: 50% 60%" />
+            <figcaption><strong>Mocha and gold</strong><span>Two-tone buttercream with gold leaf</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/red-saree-portrait-cake-800.webp" srcset="images/web/red-saree-portrait-cake-480.webp 480w, images/web/red-saree-portrait-cake-800.webp 800w, images/web/red-saree-portrait-cake-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="925" alt="White cake decorated with an illustrated woman in a red saree and a pink rose" loading="lazy" decoding="async" />
+            <figcaption><strong>Illustrated portrait</strong><span>A red saree and a pink rose</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/oh-baby-shower-cake-800.webp" srcset="images/web/oh-baby-shower-cake-480.webp 480w, images/web/oh-baby-shower-cake-800.webp 800w, images/web/oh-baby-shower-cake-896.webp 896w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1071" alt="Pink and aqua buttercream baby shower cake with a gold Oh Baby topper" loading="lazy" decoding="async" />
+            <figcaption><strong>Oh Baby shower cake</strong><span>Pink and aqua buttercream</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/yellow-smiley-cake-800.webp" srcset="images/web/yellow-smiley-cake-480.webp 480w, images/web/yellow-smiley-cake-800.webp 800w, images/web/yellow-smiley-cake-871.webp 871w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="980" alt="Yellow speckled cake with a smiling face on top" loading="lazy" decoding="async" />
+            <figcaption><strong>A smile in yellow</strong><span>Speckled buttercream with a happy face</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/vintage-50th-birthday-cake-800.webp" srcset="images/web/vintage-50th-birthday-cake-480.webp 480w, images/web/vintage-50th-birthday-cake-800.webp 800w, images/web/vintage-50th-birthday-cake-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="657" alt="White and gold 50th birthday cake with a vintage style label" loading="lazy" decoding="async" style="object-position: 42% 50%" />
+            <figcaption><strong>Vintage 50th birthday</strong><span>White and gold with a vintage label</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/blue-ombre-cake-800.webp" srcset="images/web/blue-ombre-cake-480.webp 480w, images/web/blue-ombre-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="Blue ombre buttercream cake with silver sprinkles" loading="lazy" decoding="async" />
+            <figcaption><strong>Blue ombre</strong><span>Petal piping with silver sprinkles</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/rose-petal-pistachio-cake-800.webp" srcset="images/web/rose-petal-pistachio-cake-480.webp 480w, images/web/rose-petal-pistachio-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="White birthday cake with rose petals and chopped pistachios" loading="lazy" decoding="async" style="object-position: 50% 45%" />
+            <figcaption><strong>Rose petal and pistachio</strong><span>Dried petals and chopped pistachios</span></figcaption>
+          </figure>
         </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('images/Biscoti.jpg');" role="img" aria-label="Handmade almond biscotti on a cake stand"></div>
-          <div class="gallery-body">
-            <h3>Almond Biscotti</h3>
-            <p>Twice-baked, perfectly crisp almond biscotti — not too sweet, deeply satisfying, and ideal alongside your afternoon espresso.</p>
-            <span class="tag">Limited Edition</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1609320034420-0e15d165951e?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Shortbread butter cookies being cut with a rolling pin"></div>
-          <div class="gallery-body">
-            <h3>Butter Cookies</h3>
-            <p>Classic shortbread butter cookies — rich, melt-in-your-mouth, and endlessly customizable with shapes and toppings for any occasion.</p>
-            <span class="tag">Custom Orders</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1620980776848-84ac10194945?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Assorted fruit tarts with blueberries kiwi and raspberries"></div>
-          <div class="gallery-body">
-            <h3>Fruit Tarts</h3>
-            <p>Buttery pastry shells filled with silky cream and topped with the freshest seasonal fruits. A beautiful centerpiece for brunches and events.</p>
-            <span class="tag">Seasonal Special</span>
-          </div>
-        </div>
-
-        <div class="gallery-card">
-          <div class="gallery-img" style="background-image: url('https://images.unsplash.com/photo-1670819916757-e8d5935a6c65?auto=format&fit=crop&w=800&q=80');" role="img" aria-label="Berry cream tarts with strawberries raspberries and blueberries"></div>
-          <div class="gallery-body">
-            <h3>Berry Cream Tarts</h3>
-            <p>Individual pastry tarts piled high with fresh strawberries, raspberries, and blueberries on a cloud of vanilla cream. Perfect for gifting.</p>
-            <span class="tag">Gift-Ready</span>
-          </div>
-        </div>
-
       </div>
+    </section>
 
-    </div>
-  </section>
+    <section class="section section-tint">
+      <div class="container">
+        <h2>Classic cakes and cheesecakes</h2>
+        <div class="grid-3">
+          <figure class="tile">
+            <img src="images/web/berry-swirl-cheesecake-800.webp" srcset="images/web/berry-swirl-cheesecake-480.webp 480w, images/web/berry-swirl-cheesecake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="Whole baked cheesecake with a pink berry swirl and crumb crust" loading="lazy" decoding="async" />
+            <figcaption><strong>Berry swirl cheesecake</strong><span>Baked cheesecake on a crumb crust</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/black-forest-cake-800.webp" srcset="images/web/black-forest-cake-480.webp 480w, images/web/black-forest-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="Black forest cake with cherries, cream and chocolate shavings" loading="lazy" decoding="async" />
+            <figcaption><strong>Black forest cake</strong><span>Cherries, cream and chocolate shavings</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/german-chocolate-cake-800.webp" srcset="images/web/german-chocolate-cake-480.webp 480w, images/web/german-chocolate-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="Chocolate cake with piped frosting and a coconut pecan topping" loading="lazy" decoding="async" />
+            <figcaption><strong>German chocolate cake</strong><span>Chocolate with a coconut pecan topping</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/coconut-macaron-cake-800.webp" srcset="images/web/coconut-macaron-cake-480.webp 480w, images/web/coconut-macaron-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1192" alt="Coconut cake topped with cream and macarons" loading="lazy" decoding="async" />
+            <figcaption><strong>Coconut macaron cake</strong><span>Coconut, cream and macarons</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/tres-leches-800.webp" srcset="images/web/tres-leches-480.webp 480w, images/web/tres-leches-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="537" alt="Square of tres leches cake topped with whipped cream" loading="lazy" decoding="async" />
+            <figcaption><strong>Tres leches</strong><span>Sponge soaked in three milks, with whipped cream</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/coffee-cake-800.webp" srcset="images/web/coffee-cake-480.webp 480w, images/web/coffee-cake-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="537" alt="Pieces of coffee cake with a cinnamon crumb topping" loading="lazy" decoding="async" />
+            <figcaption><strong>Coffee cake</strong><span>Cinnamon streusel and a hint of espresso</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  <!-- CTA STRIP -->
-  <section class="gallery-cta-strip">
-    <div class="container">
-      <p class="gallery-cta-heading">See something you love?</p>
-      <p class="gallery-cta-sub">Every item is made to order and fully customizable — tell Pri your vision and she'll bring it to life.</p>
-      <a href="index.html#contact" class="btn-primary">Contact Us to Order</a>
-    </div>
-  </section>
+    <section class="section">
+      <div class="container">
+        <h2>Cupcakes, desserts and small bakes</h2>
+        <div class="grid-3">
+          <figure class="tile">
+            <img src="images/web/chocolate-cupcakes-box-800.webp" srcset="images/web/chocolate-cupcakes-box-480.webp 480w, images/web/chocolate-cupcakes-box-800.webp 800w, images/web/chocolate-cupcakes-box-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="600" alt="Box of twelve chocolate cupcakes with piped frosting and gold pearls" loading="lazy" decoding="async" />
+            <figcaption><strong>Chocolate cupcakes</strong><span>Piped frosting and gold pearls</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/rainbow-cupcakes-800.webp" srcset="images/web/rainbow-cupcakes-480.webp 480w, images/web/rainbow-cupcakes-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="537" alt="Cupcakes with pastel rainbow frosting swirls" loading="lazy" decoding="async" />
+            <figcaption><strong>Rainbow cupcakes</strong><span>Pastel frosting swirls</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/pistachio-cream-dessert-cups-800.webp" srcset="images/web/pistachio-cream-dessert-cups-480.webp 480w, images/web/pistachio-cream-dessert-cups-800.webp 800w, images/web/pistachio-cream-dessert-cups-1070.webp 1070w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="1047" alt="Square dessert cups topped with cream and chopped pistachios" loading="lazy" decoding="async" />
+            <figcaption><strong>Dessert cups</strong><span>Cream and chopped pistachios</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/pecan-bars-800.webp" srcset="images/web/pecan-bars-480.webp 480w, images/web/pecan-bars-800.webp 800w, images/web/pecan-bars-1200.webp 1200w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="533" alt="Stack of pecan bars on parchment paper" loading="lazy" decoding="async" />
+            <figcaption><strong>Pecan bars</strong><span>Cut into neat squares</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/savory-scones-800.webp" srcset="images/web/savory-scones-480.webp 480w, images/web/savory-scones-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="537" alt="Golden baked scones piled on a cake stand" loading="lazy" decoding="async" />
+            <figcaption><strong>Savory scones</strong><span>Herb and cheese, or classic plain</span></figcaption>
+          </figure>
+          <figure class="tile">
+            <img src="images/web/almond-biscotti-800.webp" srcset="images/web/almond-biscotti-480.webp 480w, images/web/almond-biscotti-800.webp 800w" sizes="(max-width: 700px) 46vw, 340px" width="800" height="537" alt="Rows of almond biscotti on a cake stand" loading="lazy" decoding="async" />
+            <figcaption><strong>Almond biscotti</strong><span>Baked twice, crisp and not too sweet</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
-  <!-- FOOTER -->
+    <section class="section cta">
+      <div class="container">
+        <h2>See something you love?</h2>
+        <p class="lead">Tell Pri your idea, your date and your guest count.</p>
+        <a href="index.html#contact" class="btn-primary">Start your order</a>
+      </div>
+    </section>
+  </main>
+
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-logo">
-        <span class="logo-script">Bakes By </span><span class="logo-block">PRI</span>
-        <p>Made from scratch. Made for you.<br>The finest ingredients, always. — Pri ✦</p>
+      <div>
+        <p class="logo"><span class="logo-script">Bakes By</span> <span class="logo-block">PRI</span></p>
+        <p>Made from scratch. Made for you.</p>
       </div>
-      <div class="footer-links">
-        <a href="index.html#featured">Our Bakes</a>
-        <a href="index.html#events">Events</a>
-        <a href="index.html#pricing">Pricing</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="index.html#contact">Order</a>
-        <a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram</a>
-      </div>
+      <ul class="footer-links">
+        <li><a href="index.html#pricing">Menu and prices</a></li>
+        <li><a href="birthday-cakes.html">Birthday cakes</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="index.html#contact">Order</a></li>
+        <li><a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram @bakes.by.pri</a></li>
+      </ul>
     </div>
-    <p class="footer-copy">&copy; 2026 Bakes By Pri. All rights reserved. Made with love.</p>
+    <p class="container footer-copy">&copy; 2026 Bakes By Pri. All rights reserved.</p>
   </footer>
+
+  <div class="order-bar" id="orderBar"><a href="index.html#contact" class="btn-primary">Start your order</a></div>
 
   <script src="script.js"></script>
 </body>
