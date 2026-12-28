@@ -454,6 +454,11 @@ h3 { font-size: 1.5rem; }
   .promise ul { flex-direction: column; }
 }
 
+/* The two-column hero is too narrow for all the dots here */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .carousel-dots { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
