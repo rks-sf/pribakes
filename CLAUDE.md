@@ -39,6 +39,17 @@ Use real `<img>` tags with a descriptive file name and alt text, not CSS backgro
 
 To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
 
+## Business details
+
+These appear on several pages, in the structured data in `index.html`, and on the flyer. Change every copy together.
+
+- Custom cakes from $100 (6 inch) and $120 (8 inch), with 2 weeks' notice
+- Pickup only, in Robbinsville, NJ
+- Eggless options are available. Not everything is eggless
+- Reviews are real Instagram comments, quoted word for word and linked to the post. Never invent one
+
+After changing `flyer-cake-options.html`, print it to `bakesbypri-menu.pdf` as one A4 page.
+
 ## Deployment
 
-Netlify. The order form (`#contactForm`) uses Netlify Forms: preserve `name="order-request"`, `method="POST"`, `data-netlify="true"` and `data-netlify-honeypot="bot-field"`. The canonical domain is `https://bakesbypri.com/`, and canonical URLs leave out `.html`.
+Netlify. The order form (`#contactForm`) uses Netlify Forms: preserve `name="order-request"`, `method="POST"`, `data-netlify="true"` and `data-netlify-honeypot="bot-field"`. The canonical domain is `https://bakesbypri.com/`, and canonical URLs leave out `.html`. Form detection must stay enabled in Netlify under Forms, or order requests are not received.
