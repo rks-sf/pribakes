@@ -251,7 +251,7 @@ h3 { font-size: 1.5rem; }
 /* ---- ORDER FORM ---- */
 .contact { background: var(--green-dark); color: var(--ivory); }
 .contact h2 { color: var(--ivory); }
-.contact .lead + p { margin-top: 18px; }
+.contact .lead ~ p { margin-top: 18px; }
 .contact a { color: var(--gold-light); }
 .contact-form {
   display: grid;
@@ -317,6 +317,7 @@ h3 { font-size: 1.5rem; }
 .footer :focus-visible, .contact > .container > div :focus-visible, .steps :focus-visible { outline-color: var(--gold-light); }
 .footer .logo-script { color: var(--gold-light); }
 .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 48px; }
+.footer-area { max-width: 34em; margin-top: 8px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 28px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .footer-links a:hover { color: var(--gold-light); text-decoration: underline; }
