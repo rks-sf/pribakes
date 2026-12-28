@@ -114,6 +114,8 @@ h3 { font-size: 1.5rem; }
 }
 .text-link:hover { color: var(--rose-dark); text-decoration-thickness: 2px; }
 
+.section-cta { margin-top: 36px; }
+
 /* ---- HEADER ---- */
 .nav {
   position: sticky;
