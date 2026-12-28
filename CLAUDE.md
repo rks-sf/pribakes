@@ -10,7 +10,7 @@ No build system, no package manager, no framework. Open any `.html` file directl
 
 ## File layout
 
-- `index.html` - Home page: hero carousel, bakes, recent cakes, occasions, menu and flavors, order form
+- `index.html` - Home page: hero carousel, bakes, recent cakes, how to order, reviews, occasions, menu and flavors, questions, order form
 - `birthday-cakes.html` - Birthday cakes landing page, with ordering steps and questions
 - `gallery.html` - Photo gallery
 - `thank-you.html` - Shown after the order form is sent (noindex)
@@ -37,7 +37,14 @@ Use real `<img>` tags with a descriptive file name and alt text, not CSS backgro
 
 ## Hero carousel (index.html)
 
-To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
+To add a slide, copy an `<li class="carousel-slide">` and add a matching `.carousel-dot` button. Every slide after the first uses `data-src` and `data-srcset`, which `script.js` swaps in when the slide is needed. Photos stand in a 3D row built with CSS transforms: `script.js` sets `--offset` and `--distance` on each slide, and `style.css` turns them into position, angle and shade. The row leans toward the mouse, and clicking a side photo brings it forward. Photos show at 4:5, so set `object-position` if a cake is cropped. It advances every 5 seconds, and stops on hover, keyboard focus, the pause button, or a reduced-motion setting.
+
+## Order form
+
+- The photo field needs `enctype="multipart/form-data"`. Netlify takes 8 MB per request, so `script.js` shrinks photos before sending
+- Size and the 2 weeks' notice message show for celebration cakes only
+- Error messages sit under each field and are listed in `messages` in `script.js`. Add one for each new required field
+- Gallery links use `index.html?like=<name>&item=<product>#contact` to fill in the form. `item` must match a `product` value
 
 ## Business details
 
