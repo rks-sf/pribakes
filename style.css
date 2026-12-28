@@ -233,6 +233,12 @@ h3 { font-size: 1.5rem; }
 .tile strong { display: block; font: 400 1.25rem/1.3 var(--font-serif); }
 .tile span { color: var(--text-mid); }
 
+/* ---- REVIEWS ---- */
+.review { padding-top: 20px; border-top: 2px solid var(--rose); }
+.review blockquote { font: 400 1.5rem/1.35 var(--font-serif); }
+.review figcaption { margin-top: 12px; color: var(--text-mid); }
+.review a { color: var(--rose); }
+
 /* ---- TWO COLUMN SECTIONS ---- */
 .split { display: grid; grid-template-columns: 5fr 7fr; gap: 32px 64px; }
 .split .lead { margin-top: 18px; }
@@ -264,7 +270,8 @@ h3 { font-size: 1.5rem; }
 }
 .contact-form [hidden] { display: none; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.form-group { display: grid; gap: 6px; align-content: end; min-width: 0; }
+.form-group { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.form-group small { font-size: 0.95rem; color: var(--text-mid); }
 .contact-form fieldset { border: 0; min-width: 0; }
 .contact-form legend, .form-group label { font-size: 1rem; font-weight: 700; }
 .form-group input, .form-group textarea {
@@ -342,7 +349,7 @@ h3 { font-size: 1.5rem; }
   .js .site-menu:not(.open) { display: none; }
 
   .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
-  .steps .grid-3, .flavors { grid-template-columns: 1fr; }
+  .steps .grid-3, .reviews.grid-3, .flavors { grid-template-columns: 1fr; }
   .product h3 { font-size: 1.25rem; }
   .tile strong { font-size: 1.1rem; line-height: 1.25; }
   .tile span { font-size: 0.95rem; }

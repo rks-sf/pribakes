@@ -40,6 +40,13 @@
     "url": "https://bakesbypri.com/",
     "image": "https://bakesbypri.com/og-image.jpg",
     "logo": "https://bakesbypri.com/apple-touch-icon.png",
+    "telephone": "+1-605-553-2562",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Robbinsville",
+      "addressRegion": "NJ",
+      "addressCountry": "US"
+    },
     "priceRange": "$$",
     "servesCuisine": "Bakery",
     "hasMenu": "https://bakesbypri.com/#pricing",
@@ -119,6 +126,7 @@
       <ul class="container">
         <li>No mixes, always from scratch</li>
         <li>Custom cakes from $100</li>
+        <li>Pickup in Robbinsville, NJ</li>
         <li>Pri replies within 24 hours</li>
       </ul>
     </section>
@@ -149,7 +157,7 @@
         <article class="product">
           <img src="images/web/pistachio-cream-dessert-cups-800.webp" srcset="images/web/pistachio-cream-dessert-cups-480.webp 480w, images/web/pistachio-cream-dessert-cups-800.webp 800w, images/web/pistachio-cream-dessert-cups-1070.webp 1070w" sizes="(max-width: 700px) 46vw, 260px" width="800" height="1047" alt="Square dessert cups topped with cream and chopped pistachios" loading="lazy" decoding="async" />
           <h3>Dessert cups</h3>
-          <p>From $40</p>
+          <p>Rasmalai tres leches, from $40</p>
           <a href="#contact" data-order="Dessert cups" class="text-link">Order dessert cups</a>
         </article>
         </div>
@@ -184,8 +192,29 @@
       </div>
     </section>
 
+    <!-- REVIEWS: real Instagram comments, quoted word for word without emoji -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <h2>What people are saying</h2>
+        <div class="grid-3 reviews">
+          <figure class="review">
+            <blockquote>&ldquo;I had the pecan bars! They were phenomenal&rdquo;</blockquote>
+            <figcaption>On the pecan bars, <a href="https://www.instagram.com/p/Dgc-cVYRM85/" target="_blank" rel="noopener">Instagram comment</a></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>&ldquo;Loved the cake, it was amazing&rdquo;</blockquote>
+            <figcaption>On a 40th birthday cake, <a href="https://www.instagram.com/p/De0f_JoDUh-/" target="_blank" rel="noopener">Instagram comment</a></figcaption>
+          </figure>
+          <figure class="review">
+            <blockquote>&ldquo;Pecan bars were excellent&hellip;&rdquo;</blockquote>
+            <figcaption>On the pecan bars, <a href="https://www.instagram.com/p/Dgc-cVYRM85/" target="_blank" rel="noopener">Instagram comment</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- OCCASIONS -->
-    <section class="section" id="events">
+    <section class="section section-tint" id="events">
       <div class="container split">
         <div>
           <h2>Made for every moment</h2>
@@ -201,14 +230,15 @@
     </section>
 
     <!-- PRICING -->
-    <section class="section section-tint" id="pricing">
+    <section class="section" id="pricing">
       <div class="container">
         <h2>Menu and prices</h2>
         <div class="grid-2">
           <div>
             <h3>Cakes</h3>
             <ul class="prices">
-            <li><span>Custom celebration cake</span><span>from $100</span></li>
+            <li><span>Custom cake, 6 inch (serves 10 to 14)</span><span>from $100</span></li>
+            <li><span>Custom cake, 8 inch (serves 18 to 24)</span><span>from $120</span></li>
             <li><span>Classic cheesecake</span><span>from $45</span></li>
             <li><span>Tres leches, 6 inch</span><span>from $40</span></li>
             <li><span>Tres leches, 8 inch</span><span>from $55</span></li>
@@ -222,7 +252,7 @@
             <li><span>Cupcakes, 12</span><span>$42</span></li>
             <li><span>Savory scones, 6</span><span>$18</span></li>
             <li><span>Almond biscotti, 6</span><span>$16</span></li>
-            <li><span>Dessert cups</span><span>from $40</span></li>
+            <li><span>Rasmalai tres leches dessert cups</span><span>from $40</span></li>
             <li><span>Pecan bars</span><span>from $40</span></li>
             <li><span>Assorted gift box</span><span>from $35</span></li>
             </ul>
@@ -245,8 +275,10 @@
         <div>
           <h2>Tell Pri what you have in mind</h2>
           <p class="lead">Send a few details and Pri will reply within 24 hours with ideas and a quote.</p>
+          <p><strong>Pickup:</strong> all orders are for pickup in Robbinsville, NJ.</p>
+          <p><strong>Notice:</strong> please order custom cakes at least 2 weeks ahead.</p>
           <p><strong>Areas served:</strong> Robbinsville, East Windsor, West Windsor, Princeton, Allentown, Lawrenceville and Hamilton, New Jersey.</p>
-          <p>Prefer to message? Find Pri on <a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram @bakes.by.pri</a>.</p>
+          <p>Prefer to talk? Call <a href="tel:+16055532562">605-553-2562</a> or find Pri on <a href="https://www.instagram.com/bakes.by.pri" target="_blank" rel="noopener">Instagram @bakes.by.pri</a>.</p>
         </div>
         <!-- Netlify Forms: keep the form name, method, data-netlify and honeypot attributes -->
         <form class="contact-form" id="contactForm" name="order-request" method="POST" action="/thank-you.html" data-netlify="true" data-netlify-honeypot="bot-field">
@@ -265,7 +297,8 @@
           <div class="form-row">
             <div class="form-group">
               <label for="date">Date needed</label>
-              <input type="date" id="date" name="date" />
+              <input type="date" id="date" name="date" aria-describedby="date-hint" />
+              <small id="date-hint">Custom cakes need 2 weeks&rsquo; notice</small>
             </div>
             <div class="form-group">
               <label for="guests">Number of guests</label>
@@ -306,9 +339,10 @@
       <div>
         <p class="logo"><span class="logo-script">Bakes By</span> <span class="logo-block">PRI</span></p>
         <p>Made from scratch. Made for you.</p>
-        <p class="footer-area">Serving Central Jersey: Robbinsville, East Windsor, West Windsor, Princeton, Allentown, Lawrenceville and Hamilton.</p>
+        <p class="footer-area">Serving Central Jersey: Robbinsville, East Windsor, West Windsor, Princeton, Allentown, Lawrenceville and Hamilton. Pickup in Robbinsville, NJ.</p>
       </div>
       <ul class="footer-links">
+        <li><a href="tel:+16055532562">605-553-2562</a></li>
         <li><a href="#pricing">Menu and prices</a></li>
         <li><a href="birthday-cakes.html">Birthday cakes</a></li>
         <li><a href="gallery.html">Gallery</a></li>
